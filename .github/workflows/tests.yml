@@ -24,9 +24,9 @@ jobs:
       IMAGE: lookout:check-${{ github.sha }}
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: '0.13.9'
+          version: '0.13.17'
           enable-cache: true
 
       - name: Audit every locked dependency, including export-only packages

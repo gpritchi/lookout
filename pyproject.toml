@@ -41,6 +41,14 @@ override-dependencies = ["opencv-python; sys_platform == 'never'"]
 # Security floors for transitive dependencies, including the export-only extra.
 # certifi: emSign CA compromise; Pillow/urllib3: October 2026 advisories.
 constraint-dependencies = ["certifi>=2026.10.19", "pillow>=13.0.0", "urllib3>=2.8.0"]
+# Every lock must have wheels where lookout actually runs: the Linux x86_64
+# image/CI runner and an Apple-silicon laptop. Without this, the 2026-11-17
+# lock refresh picked opencv-python-headless 5.1.0.95 in the hours when only
+# its Windows wheels were on PyPI, and `uv sync` failed on Linux.
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
 
 [dependency-groups]
 dev = [
