@@ -94,7 +94,8 @@ variables, with registry credentials supplied by the private runner.
 
 Renovate refreshes transitive lock pins on weekdays. A separate weekday run
 of the same workflow audits the lock against OSV without building or publishing
-an image. Run that check locally with `uv run --no-project python tools/audit-lock.py`.
+an image. Run that check locally with `uv audit --locked --preview-features audit-command`
+(uv's built-in OSV audit, still marked experimental).
 The certifi, Pillow and urllib3 constraints in `pyproject.toml` record security
 floors. Advisory matches include build-only and other-platform dependencies;
 they do not establish exploitability in the running service.
