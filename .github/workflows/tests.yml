@@ -29,8 +29,10 @@ jobs:
           version: '0.13.17'
           enable-cache: true
 
+      # uv's built-in OSV audit of uv.lock, extras (the torch export) included.
+      # The preview flag acknowledges the command is still marked experimental.
       - name: Audit every locked dependency, including export-only packages
-        run: uv run --no-project python tools/audit-lock.py
+        run: uv audit --locked --preview-features audit-command
 
       - name: Install
         if: github.event_name != 'schedule'
