@@ -40,6 +40,8 @@ from lookout.scheduler import InferenceJob
 
 log = logging.getLogger(__name__)
 
+CALLER_ID = "lookout"
+
 
 class VlmClientError(RuntimeError):
     pass
@@ -128,6 +130,11 @@ class OpenAICompatibleClient:
             "messages": [{"role": "user", "content": content}],
             "max_tokens": self.max_tokens,
             "temperature": self.temperature,
+            # The OpenAI API's caller id. A proxy can attribute calls with it
+            # (LiteLLM: the end_user label on its Prometheus metrics, once
+            # enable_end_user_cost_tracking_prometheus_only is set); servers
+            # without a use for it ignore it.
+            "user": CALLER_ID,
         }
 
 

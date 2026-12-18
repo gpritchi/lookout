@@ -58,6 +58,7 @@ def test_image_request_has_one_image_then_prompt():
     assert str(req.url) == "http://proxy.test/v1/chat/completions"
     body = json.loads(req.content)
     assert body["model"] == "qwen3-vl" and body["temperature"] == 0
+    assert body["user"] == "lookout"  # lets the proxy attribute the call
     parts = body["messages"][0]["content"]
     assert [p["type"] for p in parts] == ["image_url", "text"]
     assert parts[0]["image_url"]["url"] == "data:image/jpeg;base64," + base64.b64encode(JPEG).decode()
